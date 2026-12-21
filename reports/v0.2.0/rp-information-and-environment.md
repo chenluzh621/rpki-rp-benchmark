@@ -4,6 +4,9 @@
 
 - Operating system: Ubuntu 26.04.1 LTS
 - Architecture: x86-64
+- System OpenSSL version: 3.5.5 (Ubuntu packages `openssl` and `libssl3t64` version `3.5.5-1ubuntu3.8`)
+- Host OpenSSL defaults: `default` provider, TLS security level 2
+- HTTPS trust store: The system CA bundle included Rapport's local CA (`rpt.crt`) for the RRDP server at `localhost:8443`.
 
 ## RP Implementations
 
