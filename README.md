@@ -21,13 +21,10 @@ Refer to the [Rapport documentation](https://github.com/LACNIC/rapport) for its 
 
 ## Test Results
 
-The `reports` directory contains the per-testcase results and summary reports obtained for the following RP implementations:
+We tested multiple versions of FORT, Routinator, rpki-client, and rpki-prover.
+The [reports](reports/) directory contains results for individual test cases and summary reports, organized by test suite release.
 
-- FORT 1.6.7
-- Routinator 0.15.2
-- rpki-client 9.8 
-- rpki-prover v0.10.1
-
-A test case is reported as **Pass** when the observed RP behavior and output match the expected result defined by the test case; reported as **Fail** when the observed result differs from the expected result.
+A test case is reported as **Pass** when the RP's observed behavior and output match the expected result defined by the test case.
+It is reported as **Fail** when the observed result differs from the expected result.
 
 The reported results apply only to the specific RP versions and configurations identified in each report and may differ for other versions or configurations.
