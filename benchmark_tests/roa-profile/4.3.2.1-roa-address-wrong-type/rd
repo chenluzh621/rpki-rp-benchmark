@@ -1,0 +1,74 @@
+# RFC 9582 Section 4.3.2.1 requires address to be a BIT STRING.
+# The target ROA uses an OCTET STRING for its address. Raw eContent lets BaRRy
+# generate valid CMS signatures and publication hashes without post-processing.
+
+ta.cer
+	ca1.cer
+		roa1-1.roa
+		roa1-2.roa
+		ca1.mft
+		ca1.crl
+	ca2.cer
+		roa2-1.roa
+		roa2-2.roa
+		ca2.mft
+		ca2.crl
+	ta.mft
+	ta.crl
+
+[node: ca1.cer]
+obj.tbsCertificate.extensions.ip.extnValue = [ 10.1.0.0/16, 2001:db8:1::/48 ]
+
+[node: roa1-1.roa]
+# Raw RouteOriginAttestation: AS64501, one IPv4 family, one address,
+# prefix bytes 0a 01 01 (10.1.1.0/24), and maxLength 24.
+# Replace BIT STRING 03 04 00 0a 01 01 with OCTET STRING 04 03 0a 01 01.
+# The unused-bit count belongs only to BIT STRING and is omitted here.
+obj.content.encapContentInfo.eContent = "0x
+	30 19
+		02 03 00 fb f5
+		30 12
+			30 10
+				04 02 00 01
+				30 0a
+					30 08
+						04 03 0a 01 01
+						02 01 18
+"
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = [ 10.1.1.0/24 ]
+
+[node: roa1-2.roa]
+obj.content.encapContentInfo.eContent.ipAddrBlocks = [ 10.1.2.0/24-24 ]
+obj.content.encapContentInfo.eContent.asId = 64502
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = [ 10.1.2.0/24 ]
+
+[node: ca2.cer]
+obj.tbsCertificate.extensions.ip.extnValue = [ 10.2.0.0/16, 2001:db8:2::/48 ]
+
+[node: roa2-1.roa]
+obj.content.encapContentInfo.eContent.ipAddrBlocks = [ 10.2.1.0/24-24 ]
+obj.content.encapContentInfo.eContent.asId = 64503
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = [ 10.2.1.0/24 ]
+
+[node: roa2-2.roa]
+obj.content.encapContentInfo.eContent.ipAddrBlocks = [ 10.2.2.0/24-24 ]
+obj.content.encapContentInfo.eContent.asId = 64504
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = [ 10.2.2.0/24 ]
+
+# RFC 9286 requires every manifest EE certificate to inherit its issuer's
+# Internet Number Resources instead of listing explicit resources.
+[node: ta.mft]
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = inherit
+obj.content.certificates.0.tbsCertificate.extensions.as.extnValue.asnum = inherit
+
+[node: ca1.mft]
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = inherit
+obj.content.certificates.0.tbsCertificate.extensions.as.extnValue.asnum = inherit
+
+[node: ca2.mft]
+obj.content.certificates.0.tbsCertificate.extensions.ip.extnValue = inherit
+obj.content.certificates.0.tbsCertificate.extensions.as.extnValue.asnum = inherit
+
+# RFC 8182 requires a version 4 UUID as the RRDP session_id.
+[notification: https://localhost:8443/$TEST/notification.xml]
+session = 8c1b934d-5e8a-4f8c-9e62-14ab3f25d701

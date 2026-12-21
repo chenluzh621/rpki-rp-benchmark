@@ -1,0 +1,5 @@
+RP,Pass,Fail,Total
+FORT 1.7.0 experimental,183,34,217
+Routinator 0.16.1,190,27,217
+rpki-client 9.9,202,15,217
+rpki-prover v0.11.0,175,42,217

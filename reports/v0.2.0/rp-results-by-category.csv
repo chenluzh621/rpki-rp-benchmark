@@ -1,0 +1,45 @@
+RP,Category,Pass,Fail,Total
+FORT 1.7.0 experimental,DER Decoding,3,2,5
+FORT 1.7.0 experimental,Certificate Profile Conformance,88,16,104
+FORT 1.7.0 experimental,CRL Profile Conformance,19,7,26
+FORT 1.7.0 experimental,CMS Profile Conformance,24,0,24
+FORT 1.7.0 experimental,Manifest Profile Conformance,13,3,16
+FORT 1.7.0 experimental,ROA Profile Conformance,12,3,15
+FORT 1.7.0 experimental,Certificate Path Validation,8,0,8
+FORT 1.7.0 experimental,CMS Integrity & Signature Validation,5,0,5
+FORT 1.7.0 experimental,Resource Coverage,5,1,6
+FORT 1.7.0 experimental,Manifest Processing,3,0,3
+FORT 1.7.0 experimental,Trust Anchor Validation,3,2,5
+Routinator 0.16.1,DER Decoding,5,0,5
+Routinator 0.16.1,Certificate Profile Conformance,94,10,104
+Routinator 0.16.1,CRL Profile Conformance,19,7,26
+Routinator 0.16.1,CMS Profile Conformance,24,0,24
+Routinator 0.16.1,Manifest Profile Conformance,11,5,16
+Routinator 0.16.1,ROA Profile Conformance,12,3,15
+Routinator 0.16.1,Certificate Path Validation,7,1,8
+Routinator 0.16.1,CMS Integrity & Signature Validation,5,0,5
+Routinator 0.16.1,Resource Coverage,6,0,6
+Routinator 0.16.1,Manifest Processing,3,0,3
+Routinator 0.16.1,Trust Anchor Validation,4,1,5
+rpki-client 9.9,DER Decoding,3,2,5
+rpki-client 9.9,Certificate Profile Conformance,100,4,104
+rpki-client 9.9,CRL Profile Conformance,22,4,26
+rpki-client 9.9,CMS Profile Conformance,20,4,24
+rpki-client 9.9,Manifest Profile Conformance,16,0,16
+rpki-client 9.9,ROA Profile Conformance,14,1,15
+rpki-client 9.9,Certificate Path Validation,8,0,8
+rpki-client 9.9,CMS Integrity & Signature Validation,5,0,5
+rpki-client 9.9,Resource Coverage,6,0,6
+rpki-client 9.9,Manifest Processing,3,0,3
+rpki-client 9.9,Trust Anchor Validation,5,0,5
+rpki-prover v0.11.0,DER Decoding,5,0,5
+rpki-prover v0.11.0,Certificate Profile Conformance,81,23,104
+rpki-prover v0.11.0,CRL Profile Conformance,16,10,26
+rpki-prover v0.11.0,CMS Profile Conformance,23,1,24
+rpki-prover v0.11.0,Manifest Profile Conformance,16,0,16
+rpki-prover v0.11.0,ROA Profile Conformance,12,3,15
+rpki-prover v0.11.0,Certificate Path Validation,7,1,8
+rpki-prover v0.11.0,CMS Integrity & Signature Validation,5,0,5
+rpki-prover v0.11.0,Resource Coverage,5,1,6
+rpki-prover v0.11.0,Manifest Processing,3,0,3
+rpki-prover v0.11.0,Trust Anchor Validation,2,3,5

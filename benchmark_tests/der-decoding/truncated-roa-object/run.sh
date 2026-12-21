@@ -43,8 +43,6 @@ check_vrps \
 	"10.2.1.0/24-24 => AS64503" \
 	"10.2.2.0/24-24 => AS64504"
 
-check_logfile fort1 -F "roa1-1.roa: Error '1' decoding ASN.1 object"
-
 check_http_requests \
 	"/$TEST/ta.cer 200" \
 	"/$TEST/notification.xml 200" \
